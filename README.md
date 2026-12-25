@@ -93,13 +93,7 @@ python chay_tat_ca.py        # chạy hết: đề, khảo sát, sóng thật, k
 
 ## Bên trong có gì
 
-```mermaid
-flowchart LR
-  T[(Tệp I/Q)] --> D["Đọc<br/>doc_ghi.py"] --> K["Kéo<br/>tin_hieu.py"] --> C["Chặn<br/>loc.py"] --> O["Đo<br/>do_luong.py"]
-  C --> F["Đài FM<br/>dòng chữ"]
-  C --> N["Nhiệt kế<br/>nhiệt độ"]
-  C --> V["Vệ tinh<br/>ảnh"]
-```
+<p align="center"><img src="hinh/so_do.png" alt="Tệp I/Q đi qua bốn bước đọc, kéo, chặn, đo; phần đã chặn được dùng cho đài FM, nhiệt kế và vệ tinh" width="760"></p>
 
 | Đường dẫn | Nội dung |
 | :-- | :-- |
