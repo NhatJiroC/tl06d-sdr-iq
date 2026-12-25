@@ -1,7 +1,7 @@
 """Thực tế 2: đọc cảm biến nhiệt độ không dây 433 MHz từ bản thu bằng RTL-SDR.
 
-Cảm biến phát kiểu bật/tắt sóng mang (OOK). Thạch anh rẻ tiền làm tần số phát lệch
-mỗi lần một khác, nên phải tự dò độ lệch rồi mới dịch tần và lọc.
+Cảm biến phát kiểu bật/tắt sóng mang (OOK). Mỗi bản thu có độ lệch tần khác nhau,
+nên chương trình phải tự dò độ lệch rồi mới dịch tần và lọc.
 
     python thuc_te_2_cam_bien_433.py
 """
