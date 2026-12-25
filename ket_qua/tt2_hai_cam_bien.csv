@@ -1,0 +1,8 @@
+﻿cach_xu_ly,goi_acurite_dung,nhiet_do_acurite,goi_tfa_dung,nhiet_do_tfa,do_am_tfa
+Không lọc,1,10.1,0,-,-
+fc = 60 kHz,1,10.1,0,-,-
+fc = 30 kHz,1,10.1,0,-,-
+fc = 20 kHz,6,10.1,4,23.9,56
+fc = 10 kHz,6,10.1,4,23.9,56
+fc = 5 kHz,6,10.1,4,23.9,56
+fc = 2 kHz,6,10.1,4,23.9,56

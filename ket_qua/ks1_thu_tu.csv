@@ -1,0 +1,4 @@
+﻿cach_lam,vi_tri_tin_hieu_4k_hz,ton_hao_4k_db,vi_tri_tin_hieu_12k_hz,suy_giam_12k_db
+Dịch −4 kHz rồi lọc (đúng),0,0.0,8000,63.64
+Lọc trước rồi mới dịch,0,6.01,8000,61.16
+Dịch nhầm dấu (+4 kHz) rồi lọc,8000,63.64,16000,62.19
