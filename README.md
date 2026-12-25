@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="hinh/bia.png" alt="TL06-D: nghe đúng một tín hiệu giữa nhiều tín hiệu" width="100%">
+  <img src="https://cdn.jsdelivr.net/gh/NhatJiroC/tl06d-sdr-iq@main/hinh/bia.png" alt="TL06-D: nghe đúng một tín hiệu giữa nhiều tín hiệu" width="100%">
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@ Tiểu luận cuối kỳ học phần **Kỹ thuật lập trình trong Điện
 
 Coi các tần số là một dãy ghế. **A** ngồi ghế 4 là tín hiệu cần nghe, **B** ngồi ghế 12 là tín hiệu gây nhiễu. Máy chỉ nghe được ai ngồi gần ghế 0.
 
-<p align="center"><img src="hinh/day_ghe.png" alt="Kéo A về ghế 0, B về ghế 8, rồi chặn B" width="760"></p>
+<p align="center"><img src="https://cdn.jsdelivr.net/gh/NhatJiroC/tl06d-sdr-iq@main/hinh/day_ghe.png" alt="Kéo A về ghế 0, B về ghế 8, rồi chặn B" width="760"></p>
 
 1. **Kéo** (dịch tần): cả dãy sang trái 4 ghế. A về 0, B về 8.
 2. **Chặn** (lọc thông thấp): chỉ cho người ngồi gần ghế 0 đi qua.
@@ -42,7 +42,7 @@ B chỉ còn khoảng **1 phần 1.520** so với ban đầu. Số đo trùng v�
 
 <details>
 <summary>Xem phổ trước và sau khi xử lý</summary>
-<p align="center"><img src="ket_qua/co_ban_pho.png" alt="Phổ của tín hiệu đọc từ tệp, sau khi dịch tần và sau khi lọc" width="700"></p>
+<p align="center"><img src="https://cdn.jsdelivr.net/gh/NhatJiroC/tl06d-sdr-iq@main/ket_qua/co_ban_pho.png" alt="Phổ của tín hiệu đọc từ tệp, sau khi dịch tần và sau khi lọc" width="700"></p>
 </details>
 
 ## Thử với sóng thật
@@ -51,9 +51,9 @@ Cùng một chuỗi kéo rồi chặn, áp dụng cho ba bản thu có thật.
 
 <table>
   <tr>
-    <td width="33%" align="center"><img src="hinh/the_1.png" alt="Phổ sóng FM và dòng chữ đọc được"></td>
-    <td width="33%" align="center"><img src="hinh/the_2.png" alt="Hai nhiệt kế phát chồng nhau được tách ra"></td>
-    <td width="33%" align="center"><img src="hinh/the_3.png" alt="Ảnh vệ tinh vùng Nam Mỹ"></td>
+    <td width="33%" align="center"><img src="https://cdn.jsdelivr.net/gh/NhatJiroC/tl06d-sdr-iq@main/hinh/the_1.png" alt="Phổ sóng FM và dòng chữ đọc được"></td>
+    <td width="33%" align="center"><img src="https://cdn.jsdelivr.net/gh/NhatJiroC/tl06d-sdr-iq@main/hinh/the_2.png" alt="Hai nhiệt kế phát chồng nhau được tách ra"></td>
+    <td width="33%" align="center"><img src="https://cdn.jsdelivr.net/gh/NhatJiroC/tl06d-sdr-iq@main/hinh/the_3.png" alt="Ảnh vệ tinh vùng Nam Mỹ"></td>
   </tr>
   <tr>
     <td valign="top"><b>Chữ từ đài FM</b><br>Kéo 57 kHz về 0, chặn tín hiệu 67 kHz bên cạnh. Đúng 180/180 khối dữ liệu.</td>
@@ -69,7 +69,7 @@ Cùng một chuỗi kéo rồi chặn, áp dụng cho ba bản thu có thật.
 
 Bộ lọc quyết định ảnh vệ tinh rõ hay hỏng:
 
-<p align="center"><img src="hinh/anh_loc.png" alt="Không lọc thì đầy sọc, lọc đúng thì rõ, lọc hẹp quá thì mờ" width="820"></p>
+<p align="center"><img src="https://cdn.jsdelivr.net/gh/NhatJiroC/tl06d-sdr-iq@main/hinh/anh_loc.png" alt="Không lọc thì đầy sọc, lọc đúng thì rõ, lọc hẹp quá thì mờ" width="820"></p>
 
 ## Cách chạy
 
@@ -93,7 +93,7 @@ python chay_tat_ca.py        # chạy hết: đề, khảo sát, sóng thật, k
 
 ## Bên trong có gì
 
-<p align="center"><img src="hinh/so_do.png" alt="Tệp I/Q đi qua bốn bước đọc, kéo, chặn, đo; phần đã chặn được dùng cho đài FM, nhiệt kế và vệ tinh" width="760"></p>
+<p align="center"><img src="https://cdn.jsdelivr.net/gh/NhatJiroC/tl06d-sdr-iq@main/hinh/so_do.png" alt="Tệp I/Q đi qua bốn bước đọc, kéo, chặn, đo; phần đã chặn được dùng cho đài FM, nhiệt kế và vệ tinh" width="760"></p>
 
 | Đường dẫn | Nội dung |
 | :-- | :-- |

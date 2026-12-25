@@ -66,8 +66,30 @@ DANH_SACH = {
 }
 
 
-def ma_sha(tep):
-    return hashlib.sha256(tep.read_bytes()).hexdigest()
+def ma_sha(du_lieu):
+    return hashlib.sha256(du_lieu).hexdigest()
+
+
+def duong_du_phong(url):
+    """Cùng tệp đó trên jsDelivr, dùng khi máy chủ của GitHub quá tải."""
+    chu, repo, nhanh, tep = url[len(RAW):].split("/", 3)
+    return f"https://cdn.jsdelivr.net/gh/{chu}/{repo}@{nhanh}/{tep}"
+
+
+def tai(url, sha):
+    """Thử GitHub trước, lỗi thì chuyển sang đường dự phòng. Trả về (dữ liệu, lỗi cuối)."""
+    loi = None
+    for dia_chi in (url, duong_du_phong(url), url):
+        try:
+            with urllib.request.urlopen(dia_chi, timeout=60) as r:
+                du_lieu = r.read()
+        except OSError as e:
+            loi = str(e)
+            continue
+        if ma_sha(du_lieu) == sha:
+            return du_lieu, None
+        loi = "tệp trên mạng khác với tệp nhóm đã dùng"
+    return None, loi
 
 
 def main():
@@ -75,22 +97,17 @@ def main():
     loi = 0
     for ten, (url, sha) in DANH_SACH.items():
         tep = NOI_LUU / ten
-        if tep.exists() and ma_sha(tep) == sha:
+        if tep.exists() and ma_sha(tep.read_bytes()) == sha:
             print(f"  có sẵn   {ten}")
             continue
-        try:
-            with urllib.request.urlopen(url, timeout=120) as r:
-                tep.write_bytes(r.read())
-        except OSError as e:
-            print(f"  LỖI TẢI  {ten}: {e}")
+        du_lieu, ly_do = tai(url, sha)
+        if du_lieu is None:
+            print(f"  LỖI TẢI  {ten}: {ly_do}")
             loi += 1
             continue
-        if ma_sha(tep) != sha:
-            print(f"  SAI MÃ   {ten}: tệp trên mạng khác với tệp nhóm đã dùng")
-            loi += 1
-        else:
-            print(f"  đã tải   {ten} ({tep.stat().st_size / 1e6:.1f} MB)")
-    print("Xong." if not loi else f"Còn {loi} tệp bị lỗi.")
+        tep.write_bytes(du_lieu)
+        print(f"  đã tải   {ten} ({len(du_lieu) / 1e6:.1f} MB)")
+    print("Xong." if not loi else f"Còn {loi} tệp bị lỗi. Chạy lại lệnh này để tải tiếp.")
     return 1 if loi else 0
 
 
