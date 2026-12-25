@@ -82,11 +82,19 @@ Bộ lọc quyết định ảnh vệ tinh rõ hay hỏng:
 
 ## Cách chạy
 
+**Có cửa sổ, dễ nhất.** Trên Windows, tải mã nguồn về, giải nén rồi bấm đúp vào `run.bat`. Lần đầu nó tự cài thư viện nếu máy chưa có. Hệ điều hành khác thì gõ `python giao_dien.py`.
+
+<p align="center"><img src="https://cdn.jsdelivr.net/gh/NhatJiroC/tl06d-sdr-iq@main/hinh/ung_dung.png" alt="Cửa sổ ứng dụng: chỉnh tham số bên trái, phổ sau từng bước và mức suy giảm bên phải" width="860"></p>
+
+Trong ứng dụng có thể mở tệp I/Q khác, kéo thanh để đổi tham số và thấy phổ đổi theo ngay. Ba thẻ còn lại là ba thử nghiệm sóng thật.
+
+**Bằng dòng lệnh.**
+
 ```bash
 pip install -r requirements.txt
-python chay_co_ban.py        # kết quả chính của đề
-python tai_du_lieu.py        # tải khoảng 32 MB sóng thật, cần mạng, chỉ một lần
-python chay_tat_ca.py        # chạy hết: đề, khảo sát, sóng thật, kiểm thử
+python chay_co_ban.py       # kết quả chính của đề
+python tai_du_lieu.py       # tải khoảng 32 MB sóng thật, cần mạng, chỉ một lần
+python chay_tat_ca.py       # chạy hết: đề, khảo sát, sóng thật, kiểm thử
 ```
 
 Đồ thị và bảng số liệu được lưu vào [`ket_qua/`](ket_qua).
@@ -107,6 +115,7 @@ python chay_tat_ca.py        # chạy hết: đề, khảo sát, sóng thật, k
 | Đường dẫn | Nội dung |
 | :-- | :-- |
 | [`sdriq/`](sdriq) | Lõi dùng chung: đọc ghi tệp (cs16, cf32, cu8, csv), dịch tần, lọc FIR, đo lường |
+| [`giao_dien.py`](giao_dien.py) | Ứng dụng có cửa sổ, mở bằng [`run.bat`](run.bat) trên Windows |
 | [`chay_co_ban.py`](chay_co_ban.py) | Phần chính của đề TL06-D |
 | [`khao_sat.py`](khao_sat.py) | Khảo sát độ dịch, tần số cắt, số hệ số, cửa sổ, giảm mẫu và nhiễu |
 | [`kiem_thu/`](kiem_thu) | 12 ca kiểm thử: `python -m unittest discover -s kiem_thu -v` |
