@@ -1,67 +1,121 @@
-# TL06-D: đọc tệp I/Q, dịch tần, lọc thông thấp và đo mức suy giảm
+<p align="center">
+  <img src="hinh/bia.png" alt="TL06-D: nghe đúng một tín hiệu giữa nhiều tín hiệu" width="100%">
+</p>
 
-Tiểu luận cuối kỳ học phần Kỹ thuật lập trình trong Điện tử - Viễn thông, đề tài TL06
-"Xây dựng công cụ đọc và phân tích tệp mẫu I/Q cho SDR (Python)", mã TL06-D.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-2f6db5" alt="Python 3.10 trở lên">
+  <img src="https://img.shields.io/badge/suy_gi%E1%BA%A3m-63%2C64_dB-d9734e" alt="Mức suy giảm 63,64 dB">
+  <img src="https://img.shields.io/badge/ki%E1%BB%83m_th%E1%BB%AD-12_ca-3a9188" alt="12 ca kiểm thử">
+  <img src="https://img.shields.io/badge/s%C3%B3ng_th%E1%BA%ADt-3_ngu%E1%BB%93n-e3b04b" alt="3 nguồn sóng thật">
+</p>
 
-**Yêu cầu của đề:** tạo tín hiệu tại +4 và +12 kHz, lấy mẫu 48 kHz. Dịch tín hiệu +4 kHz về 0 Hz,
-lọc thông thấp và đo mức suy giảm của thành phần còn lại.
+<p align="center">
+  <a href="#hiểu-nhanh">Hiểu nhanh</a> ·
+  <a href="#kết-quả">Kết quả</a> ·
+  <a href="#thử-với-sóng-thật">Sóng thật</a> ·
+  <a href="#cách-chạy">Cách chạy</a> ·
+  <a href="#bên-trong-có-gì">Bên trong</a>
+</p>
 
-**Kết quả:** với bộ lọc FIR 65 hệ số, cửa sổ Hamming, tần số cắt 4 kHz, thành phần còn lại
-(nằm ở +8 kHz sau khi dịch) giảm **63,64 dB**, tín hiệu giữ lại không đổi.
+Tiểu luận cuối kỳ học phần **Kỹ thuật lập trình trong Điện tử - Viễn thông**, mã đề tài **TL06-D**, thuộc nhóm đề "Xây dựng công cụ đọc và phân tích tệp mẫu I/Q cho SDR (Python)".
 
-![Phổ trước và sau khi xử lý](ket_qua/co_ban_pho.png)
+> **Đề bài.** Tạo tín hiệu tại +4 và +12 kHz, lấy mẫu 48 kHz. Dịch tín hiệu +4 kHz về 0 Hz, lọc thông thấp và đo mức suy giảm của thành phần còn lại.
+
+## Hiểu nhanh
+
+Coi các tần số là một dãy ghế. **A** ngồi ghế 4 là tín hiệu cần nghe, **B** ngồi ghế 12 là tín hiệu gây nhiễu. Máy chỉ nghe được ai ngồi gần ghế 0.
+
+<p align="center"><img src="hinh/day_ghe.png" alt="Kéo A về ghế 0, B về ghế 8, rồi chặn B" width="760"></p>
+
+1. **Kéo** (dịch tần): cả dãy sang trái 4 ghế. A về 0, B về 8.
+2. **Chặn** (lọc thông thấp): chỉ cho người ngồi gần ghế 0 đi qua.
+3. **Đo** (mức suy giảm): B còn lọt qua bao nhiêu.
+
+## Kết quả
+
+| Thành phần | Sau khi dịch | Biên độ trước lọc | Biên độ sau lọc | Suy giảm |
+| :-- | :-: | :-: | :-: | :-: |
+| A, +4 kHz (giữ lại) | 0 Hz | 0,4000 | 0,4000 | 0,00 dB |
+| B, +12 kHz (còn lại) | +8 kHz | 0,4000 | 0,000263 | **63,64 dB** |
+
+B chỉ còn khoảng **1 phần 1.520** so với ban đầu. Số đo trùng với đáp ứng lý thuyết của bộ lọc.
+
+<details>
+<summary>Xem phổ trước và sau khi xử lý</summary>
+<p align="center"><img src="ket_qua/co_ban_pho.png" alt="Phổ của tín hiệu đọc từ tệp, sau khi dịch tần và sau khi lọc" width="700"></p>
+</details>
+
+## Thử với sóng thật
+
+Cùng một chuỗi kéo rồi chặn, áp dụng cho ba bản thu có thật.
+
+<table>
+  <tr>
+    <td width="33%" align="center"><img src="hinh/the_1.png" alt="Phổ sóng FM và dòng chữ đọc được"></td>
+    <td width="33%" align="center"><img src="hinh/the_2.png" alt="Hai nhiệt kế phát chồng nhau được tách ra"></td>
+    <td width="33%" align="center"><img src="hinh/the_3.png" alt="Ảnh vệ tinh vùng Nam Mỹ"></td>
+  </tr>
+  <tr>
+    <td valign="top"><b>Chữ từ đài FM</b><br>Kéo 57 kHz về 0, chặn tín hiệu 67 kHz bên cạnh. Đúng 180/180 khối dữ liệu.</td>
+    <td valign="top"><b>Nhiệt kế 433 MHz</b><br>Đúng nhiệt độ cả 10 bản thu. Tách được hai nhiệt kế phát chồng nhau.</td>
+    <td valign="top"><b>Ảnh vệ tinh NOAA</b><br>Kéo 2.400 Hz về 0, chặn phần ở −4.800 Hz. Ra ảnh 1.643 dòng × 2.080 điểm.</td>
+  </tr>
+  <tr>
+    <td><a href="thuc_te_1_fm_rds.py"><code>thuc_te_1_fm_rds.py</code></a></td>
+    <td><a href="thuc_te_2_cam_bien_433.py"><code>thuc_te_2_cam_bien_433.py</code></a></td>
+    <td><a href="thuc_te_3_anh_ve_tinh.py"><code>thuc_te_3_anh_ve_tinh.py</code></a></td>
+  </tr>
+</table>
+
+Bộ lọc quyết định ảnh vệ tinh rõ hay hỏng:
+
+<p align="center"><img src="hinh/anh_loc.png" alt="Không lọc thì đầy sọc, lọc đúng thì rõ, lọc hẹp quá thì mờ" width="820"></p>
 
 ## Cách chạy
 
-Cần Python 3.10 trở lên.
-
-```
+```bash
 pip install -r requirements.txt
-python chay_co_ban.py        # phần chính của đề
-python khao_sat.py           # khảo sát tham số (thêm dich, loc hoặc giam để chạy từng phần)
-python tai_du_lieu.py        # tải khoảng 32 MB sóng thật, cần mạng, chỉ chạy một lần
-python thuc_te_1_fm_rds.py
-python thuc_te_2_cam_bien_433.py
-python thuc_te_3_anh_ve_tinh.py
-python -m unittest discover -s kiem_thu -v
+python chay_co_ban.py        # kết quả chính của đề
+python tai_du_lieu.py        # tải khoảng 32 MB sóng thật, cần mạng, chỉ một lần
+python chay_tat_ca.py        # chạy hết: đề, khảo sát, sóng thật, kiểm thử
 ```
 
-Hoặc chạy tất cả bằng một lệnh: `python chay_tat_ca.py`. Đồ thị và bảng số liệu nằm trong `ket_qua/`.
+Đồ thị và bảng số liệu được lưu vào [`ket_qua/`](ket_qua).
 
-Đổi một tham số để xem ảnh hưởng:
+**Đổi một tham số để xem ảnh hưởng.** Mức gốc là 63,64 dB.
 
-```
-python chay_co_ban.py --fc 7000          # tần số cắt sát 8 kHz, suy giảm chỉ còn khoảng 33 dB
-python chay_co_ban.py --so-he-so 17      # bộ lọc ngắn, suy giảm khoảng 32 dB
-python chay_co_ban.py --cua-so blackman  # suy giảm khoảng 84 dB
-```
+| Lệnh | Suy giảm | Vì sao |
+| :-- | :-: | :-- |
+| `python chay_co_ban.py --fc 7000` | 32,73 dB | Mép bộ lọc chạm tới 8 kHz |
+| `python chay_co_ban.py --so-he-so 17` | 32,12 dB | Bộ lọc ngắn, mép nghiêng nhiều |
+| `python chay_co_ban.py --cua-so chu_nhat` | 39,38 dB | Cắt đột ngột nên còn rò |
+| `python chay_co_ban.py --cua-so blackman` | 83,91 dB | Dải chặn sâu hơn |
 
-## Ba thử nghiệm với sóng thật
+## Bên trong có gì
 
-| | Tín hiệu giữ lại | Thành phần phải loại | Kết quả |
-| --- | --- | --- | --- |
-| 1. Đài FM | RDS 57 kHz về 0 Hz | dữ liệu 67 kHz, nằm ở +10 kHz | 180/180 khối đúng, đọc được "WayFM Uplifting. Upbeat. Real." |
-| 2. Cảm biến 433 MHz | cảm biến Acurite về 0 Hz | cảm biến TFA cách 25 kHz | đúng nhiệt độ cả 10 bản thu, tách được hai cảm biến phát chồng nhau |
-| 3. Vệ tinh NOAA | sóng mang phụ 2400 Hz về 0 Hz | thành phần −2400 Hz, nằm ở −4800 Hz | dựng được ảnh 1643 dòng × 2080 điểm |
-
-![Ảnh vệ tinh khi không lọc, lọc đúng và lọc quá hẹp](ket_qua/tt3_so_sanh.png)
-
-## Cấu trúc
-
-```
-sdriq/doc_ghi.py      đọc, ghi tệp I/Q (cs16, cf32, cu8, csv)
-sdriq/tin_hieu.py     sinh tín hiệu, cộng nhiễu, dịch tần
-sdriq/loc.py          thiết kế FIR, lọc, giảm mẫu
-sdriq/do_luong.py     phổ, đo biên độ, đo suy giảm
-sdriq/ve.py           kiểu đồ thị chung
-chay_co_ban.py        phần chính của đề TL06-D
-khao_sat.py           khảo sát tham số
-thuc_te_*.py          ba thử nghiệm với sóng thật
-tai_du_lieu.py        tải bản ghi sóng thật, kiểm tra SHA-256
-kiem_thu/             12 ca kiểm thử
-du_lieu/mau/          tệp I/Q mẫu của đề
-ket_qua/              đồ thị và bảng số liệu
+```mermaid
+flowchart LR
+  T[(Tệp I/Q)] --> D["Đọc<br/>doc_ghi.py"] --> K["Kéo<br/>tin_hieu.py"] --> C["Chặn<br/>loc.py"] --> O["Đo<br/>do_luong.py"]
+  C --> F["Đài FM<br/>dòng chữ"]
+  C --> N["Nhiệt kế<br/>nhiệt độ"]
+  C --> V["Vệ tinh<br/>ảnh"]
 ```
 
-Nguồn dữ liệu thật: xem [du_lieu/thuc_te/README.md](du_lieu/thuc_te/README.md).
-Định dạng gói tin của hai cảm biến tham khảo từ mã nguồn dự án [rtl_433](https://github.com/merbanan/rtl_433).
+| Đường dẫn | Nội dung |
+| :-- | :-- |
+| [`sdriq/`](sdriq) | Lõi dùng chung: đọc ghi tệp (cs16, cf32, cu8, csv), dịch tần, lọc FIR, đo lường |
+| [`chay_co_ban.py`](chay_co_ban.py) | Phần chính của đề TL06-D |
+| [`khao_sat.py`](khao_sat.py) | Khảo sát độ dịch, tần số cắt, số hệ số, cửa sổ, giảm mẫu và nhiễu |
+| [`kiem_thu/`](kiem_thu) | 12 ca kiểm thử: `python -m unittest discover -s kiem_thu -v` |
+| [`du_lieu/mau/`](du_lieu/mau) | Tệp I/Q mẫu của đề |
+| [`ket_qua/`](ket_qua) | Đồ thị và bảng số liệu đã chạy |
+
+## Nguồn dữ liệu
+
+| Bản thu | Nguồn |
+| :-- | :-- |
+| Đài FM | [777arc/498x](https://github.com/777arc/498x), dùng trong giáo trình [PySDR](https://pysdr.org/content/rds.html) |
+| Cảm biến 433 MHz | [merbanan/rtl_433_tests](https://github.com/merbanan/rtl_433_tests), định dạng gói tin theo [rtl_433](https://github.com/merbanan/rtl_433) |
+| Vệ tinh NOAA | [martinber/noaa-apt](https://github.com/martinber/noaa-apt) |
+
+Các bản thu thuộc về dự án gốc nên không lưu lại ở đây; `tai_du_lieu.py` tải về và kiểm tra mã SHA-256. Trường hợp hai nhiệt kế phát chồng nhau được tạo bằng cách cộng hai bản thu thật.
