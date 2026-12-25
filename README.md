@@ -10,6 +10,7 @@
 </p>
 
 <p align="center">
+  <a href="#video-giải-thích">Video</a> ·
   <a href="#hiểu-nhanh">Hiểu nhanh</a> ·
   <a href="#kết-quả">Kết quả</a> ·
   <a href="#thử-với-sóng-thật">Sóng thật</a> ·
@@ -20,6 +21,14 @@
 Tiểu luận cuối kỳ học phần **Kỹ thuật lập trình trong Điện tử - Viễn thông**, mã đề tài **TL06-D**, thuộc nhóm đề "Xây dựng công cụ đọc và phân tích tệp mẫu I/Q cho SDR (Python)".
 
 > **Đề bài.** Tạo tín hiệu tại +4 và +12 kHz, lấy mẫu 48 kHz. Dịch tín hiệu +4 kHz về 0 Hz, lọc thông thấp và đo mức suy giảm của thành phần còn lại.
+
+## Video giải thích
+
+Cả đề tài trong 1 phút 38 giây, có giọng đọc và phụ đề, không cần biết gì trước.
+
+https://github.com/user-attachments/assets/36574246-428b-4c4e-9e43-91b947cf3163
+
+Không phát được thì tải tệp [`video/tl06d_giai_thich.mp4`](video/tl06d_giai_thich.mp4).
 
 ## Hiểu nhanh
 
@@ -113,3 +122,5 @@ python chay_tat_ca.py        # chạy hết: đề, khảo sát, sóng thật, k
 | Vệ tinh NOAA | [martinber/noaa-apt](https://github.com/martinber/noaa-apt) |
 
 Các bản thu thuộc về dự án gốc nên không lưu lại ở đây; `tai_du_lieu.py` tải về và kiểm tra mã SHA-256. Trường hợp hai nhiệt kế phát chồng nhau được tạo bằng cách cộng hai bản thu thật.
+
+Giọng đọc trong video là giọng máy, tạo bằng [Piper](https://github.com/OHF-Voice/piper1-gpl) với giọng [VAIS1000](https://ieee-dataport.org/documents/vais-1000-vietnamese-speech-synthesis-corpus) (CC BY 4.0).
