@@ -37,12 +37,15 @@ def bien_do_tai(x, tan_so, fs, bo_dau=0):
         x = x[bo_dau:-bo_dau]
     n = np.arange(len(x))
     w = np.hanning(len(x))
-    return np.abs(np.sum(x * w * np.exp(-2j * np.pi * tan_so * n / fs))) / w.sum()
+    tong = np.sum(x * w * np.exp(-2j * np.pi * tan_so * n / fs))
+    return np.abs(tong) / w.sum()
 
 
 def suy_giam(truoc, sau, tan_so, fs, bo_dau=0):
     """Mức suy giảm (dB, số dương là bị giảm) của thành phần tại tan_so."""
-    return float(db(bien_do_tai(truoc, tan_so, fs, bo_dau) / bien_do_tai(sau, tan_so, fs, bo_dau)))
+    a_truoc = bien_do_tai(truoc, tan_so, fs, bo_dau)
+    a_sau = bien_do_tai(sau, tan_so, fs, bo_dau)
+    return float(db(a_truoc / a_sau))
 
 
 def cong_suat_bang(x, fs, f_duoi, f_tren, nfft=4096):

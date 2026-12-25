@@ -25,7 +25,7 @@ def tao_tin_hieu_tl06d(fs=48000, so_mau=48000, f1=4000, f2=12000, a1=0.4, a2=0.4
 def dich_tan(x, do_dich, fs):
     """Dịch toàn bộ phổ đi do_dich (Hz). do_dich âm là dịch xuống.
 
-    Nhân với exp(j·2π·do_dich·n/fs): thành phần ở f chuyển thành f + do_dich.
+    Nhân với exp(j·2π·do_dich·n/fs): tần số f chuyển thành f + do_dich.
     """
     n = np.arange(len(x))
     return x * np.exp(2j * np.pi * do_dich * n / fs)

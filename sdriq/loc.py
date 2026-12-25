@@ -11,18 +11,18 @@ CUA_SO = {
 
 
 def thiet_ke_thong_thap(fc, fs, so_he_so=65, cua_so="hamming"):
-    """Trả về hệ số h[n] của bộ lọc thông thấp có tần số cắt fc (Hz, mức -6 dB)."""
+    """Hệ số h[n] của bộ lọc thông thấp, tần số cắt fc (Hz) ở mức -6 dB."""
     if not 0 < fc < fs / 2:
         raise ValueError("Tần số cắt phải nằm giữa 0 và fs/2")
     if so_he_so < 3 or so_he_so % 2 == 0:
-        raise ValueError("Số hệ số phải lẻ và không nhỏ hơn 3 để trễ là số nguyên mẫu")
+        raise ValueError("Số hệ số phải lẻ và không nhỏ hơn 3")
     if cua_so not in CUA_SO:
-        raise ValueError(f"Cửa sổ '{cua_so}' không có trong {list(CUA_SO)}")
+        raise ValueError(f"Không có cửa sổ '{cua_so}'")
     n = np.arange(so_he_so)
     m = n - (so_he_so - 1) / 2
-    h = 2 * fc / fs * np.sinc(2 * fc / fs * m)      # đáp ứng xung lý tưởng bị cắt ngắn
-    h = h * CUA_SO[cua_so](n, so_he_so)             # nhân cửa sổ để giảm búp phụ
-    return h / h.sum()                              # độ lợi tại 0 Hz bằng đúng 1
+    h = 2 * fc / fs * np.sinc(2 * fc / fs * m)  # đáp ứng lý tưởng, cắt M điểm
+    h = h * CUA_SO[cua_so](n, so_he_so)         # nhân cửa sổ để giảm gợn
+    return h / h.sum()                          # độ lợi tại 0 Hz bằng 1
 
 
 def loc(x, h):
